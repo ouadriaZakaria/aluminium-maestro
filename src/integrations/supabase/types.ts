@@ -577,6 +577,8 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      prochain_numero_devis: { Args: never; Returns: string }
+      prochain_numero_facture: { Args: never; Returns: string }
     }
     Enums: {
       commande_status: "en_attente" | "en_production" | "termine" | "livre"
