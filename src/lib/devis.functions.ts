@@ -100,7 +100,7 @@ export const creerDevis = createServerFn({ method: "POST" })
   });
 
 async function recalculerTotal(
-  supabase: Awaited<ReturnType<typeof exigerStaff>> extends never ? never : any,
+  supabase: SupabaseClient<Database>,
   devisId: string,
 ): Promise<number> {
   const { data: lignes, error } = await supabase
@@ -109,10 +109,11 @@ async function recalculerTotal(
     .eq("devis_id", devisId);
   if (error) throw new Error(error.message);
   const total =
-    Math.round(
-      (lignes ?? []).reduce((s: number, l: { prix_calcule: number }) => s + Number(l.prix_calcule), 0) * 100,
-    ) / 100;
-  const { error: upErr } = await supabase.from("devis").update({ total_ht: total }).eq("id", devisId);
+    Math.round((lignes ?? []).reduce((s, l) => s + Number(l.prix_calcule), 0) * 100) / 100;
+  const { error: upErr } = await supabase
+    .from("devis")
+    .update({ total_ht: total })
+    .eq("id", devisId);
   if (upErr) throw new Error(upErr.message);
   return total;
 }
