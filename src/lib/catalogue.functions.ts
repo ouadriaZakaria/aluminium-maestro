@@ -3,6 +3,20 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { exigerStaff, lireRole } from "@/lib/roles.server";
 
+export interface ProduitCatalogue {
+  id: string;
+  reference: string;
+  designation: string;
+  profil_code: string;
+  type_ouvrage: "fenetre" | "porte" | "baie_coulissante";
+  vitrage: "simple" | "double" | null;
+  traverse: "avec_couvre_joint" | "sans_couvre_joint" | null;
+  unite_mesure: "m_lineaire" | "m_carre";
+  actif: boolean;
+  /** Absent pour les sessions poseur : jamais envoyé sur le réseau. */
+  prix_base_unitaire?: number;
+}
+
 export const listerCatalogue = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) =>
@@ -35,7 +49,7 @@ export const listerCatalogue = createServerFn({ method: "GET" })
 
     const { data: lignes, count, error } = await requete;
     if (error) throw new Error(error.message);
-    return { lignes: (lignes ?? []) as unknown as Record<string, unknown>[], total: count ?? 0 };
+    return { lignes: (lignes ?? []) as unknown as ProduitCatalogue[], total: count ?? 0 };
   });
 
 const produitSchema = z.object({
