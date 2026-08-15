@@ -59,12 +59,12 @@ export const lireClient = createServerFn({ method: "GET" })
 
 const clientSchema = z.object({
   nom: z.string().trim().min(2).max(160),
-  adresse: z.string().trim().max(500).optional().nullable(),
-  wilaya: z.string().trim().max(60).optional().nullable(),
-  telephone: z.string().trim().max(20).optional().nullable(),
-  gps_lat: z.number().min(-90).max(90).optional().nullable(),
-  gps_lng: z.number().min(-180).max(180).optional().nullable(),
-  mode_paiement_defaut: z.enum(["espece", "cheque"]).optional().nullable(),
+  adresse: z.string().trim().max(500).nullable().default(null),
+  wilaya: z.string().trim().max(60).nullable().default(null),
+  telephone: z.string().trim().max(20).nullable().default(null),
+  gps_lat: z.number().min(-90).max(90).nullable().default(null),
+  gps_lng: z.number().min(-180).max(180).nullable().default(null),
+  mode_paiement_defaut: z.enum(["espece", "cheque"]).nullable().default(null),
 });
 
 export const creerClient = createServerFn({ method: "POST" })
