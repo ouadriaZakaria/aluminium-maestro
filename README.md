@@ -2,6 +2,8 @@
 
 Management app for an aluminium and PVC business: clients, product catalogue and company data.
 
+**Status:** work in progress. The database schema is in place; the interface is under construction.
+
 ## Pages
 
 - `/`
